@@ -1,0 +1,600 @@
+<template>
+
+    <div class="page-bg">
+
+
+<!--lightning-card title="Book Appointment"-->
+
+<!--lightning-card-->
+
+    
+    <!--div class="center-title">
+        Yashoda Hospitals
+    </div>
+
+<div class="wrapper">
+
+<template if:false={showDepartment}>
+    <div class="center-btn">
+        <lightning-button 
+            label="Book Appointment"
+            variant="brand"
+            onclick={openDepartment}>
+        </lightning-button>
+    </div>
+</template-->
+
+
+
+
+<!-- FIRST SCREEN -->
+<template if:false={showDepartment}>
+<div class="landing-card">
+ <!-- ICON -->
+    <div class="logo-circle">
+        ➕
+    </div>
+    <!-- TITLE -->
+    <h1 class="hospital-name">
+        Yashoda Hospitals
+    </h1>
+
+    <p class="tagline">
+        Compassion meets Innovation
+    </p>
+
+    <hr class="divider"/>
+
+    <p class="ready-text">
+        Ready to see a specialist?
+    </p>
+
+    <!-- BUTTON -->
+    <lightning-button
+        label="Book Appointment"
+        variant="brand"
+        onclick={openDepartment}
+        class="book-btn">
+    </lightning-button>
+
+    <p class="footer-text">
+        Available 24/7 • Secure & Confidential
+    </p>
+
+</div>
+
+</template>
+
+
+<!-- SEARCH -->
+<!--template if:true={showDepartment}>
+
+<div class="search-box">
+<lightning-input 
+    type="search"
+    label="Search Department"
+    placeholder="Search department..."
+    onchange={handleDeptSearch}
+    value={searchKey}>
+</lightning-input>
+</div>
+
+
+<template if:true={hasDepartments}>
+<div class="dept-dropdown">
+
+<template for:each={filteredDepartments} for:item="dept">
+<div key={dept}
+     class="dept-item"
+     data-name={dept}
+     onclick={selectDepartment}>
+{dept}
+</div>
+</template>
+
+</div>
+</template>
+
+</template-->
+
+
+<!-- DEPARTMENT SCREEN -->
+<template if:true={showDepartment}>
+
+<div class="dept-landing">
+
+    <!-- LOGO -->
+    <div class="logo-circle">➕</div>
+
+    <h1 class="hospital-name">Yashoda Hospitals</h1>
+    <p class="tagline">Compassion meets Innovation</p>
+
+    <!-- SEARCH CARD -->
+    <div class="dept-card">
+
+        <h3 class="find-title">Find a Department</h3>
+
+        <!-- SEARCH INPUT -->
+        <lightning-input
+            type="search"
+            placeholder="Search eg. Cardiology, Surgery..."
+            onchange={handleDeptSearch}
+            value={searchKey}
+            class="search-input">
+        </lightning-input>
+
+        <!-- SUGGESTIONS -->
+        <template if:true={hasDepartments}>
+            <div class="suggestions">
+
+                <template for:each={filteredDepartments} for:item="dept">
+                    <div key={dept}
+                         class="suggestion-item"
+                         data-name={dept}
+                         onclick={selectDepartment}>
+
+                        <span class="dot"></span>
+                        {dept}
+
+                    </div>
+                </template>
+
+            </div>
+        </template>
+
+    </div>
+
+    <p class="footer-text">
+        Available 24/7 • Secure & Confidential
+    </p>
+
+</div>
+
+</template>
+
+
+
+
+<!-- DOCTORS -->
+<!--template if:true={doctors}>
+<div class="doctor-grid">
+
+<template for:each={doctors} for:item="doc">
+<div key={doc.Id} class="doctor-card">
+
+    <div class="doc-name">{doc.Name}</div>
+
+    <div>
+        <lightning-button label="View"
+            data-id={doc.Id}
+            onclick={viewDoc}
+            class="slds-m-right_small">
+        </lightning-button>
+
+        <lightning-button label="Book Now"
+            variant="brand"
+            data-id={doc.Id}
+            onclick={selectDoctor}>
+        </lightning-button>
+    </div>
+
+</div>
+</template>
+
+</div>
+</template-->
+
+
+<!-- DOCTORS SCREEN -->
+<template if:true={doctors}>
+
+<div class="doctor-page">
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <div class="logo-circle">➕</div>
+        <h2>Yashoda Hospitals</h2>
+    </div>
+
+    <!-- DOCTOR LIST -->
+    <div class="doctor-list">
+
+        <template for:each={doctors} for:item="doc">
+            <div key={doc.Id} class="doctor-card">
+
+                <!-- LEFT -->
+                <div class="doc-left">
+                    <div class="avatar">
+                        👤
+                    </div>
+
+                    <div>
+                        <div class="doc-name">{doc.Name}</div>
+                        <div class="doc-dept">
+                            Specialist • {doc.Department__c}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT -->
+                <div class="doc-actions">
+
+                    <lightning-button
+                        label="View Profile"
+                        variant="neutral"
+                        data-id={doc.Id}
+                        onclick={viewDoc}>
+                    </lightning-button>
+
+                    <lightning-button
+                        label="Book Now"
+                        variant="brand"
+                        data-id={doc.Id}
+                        onclick={selectDoctor}>
+                    </lightning-button>
+
+                </div>
+
+            </div>
+        </template>
+
+    </div>
+
+</div>
+
+</template>
+
+
+<!--/div>
+</lightning-card-->
+
+
+<!-- VIEW MODAL -->
+<!--template if:true={showViewModal}>
+<section class="slds-modal slds-fade-in-open">
+<div class="slds-modal__container">
+
+
+<header class="slds-modal__header">
+    <h1 class="modal-title">
+        Doctor Details
+    </h1>
+</header>
+
+
+<div class="slds-modal__content slds-p-around_medium">
+<p><b>Name:</b> {selectedDoctorDetails.Name}</p>
+<p><b>Department:</b> {selectedDoctorDetails.Department__c}</p>
+<p><b>Description:</b> {selectedDoctorDetails.Description}</p>
+</div>
+
+<footer class="slds-modal__footer">
+<lightning-button label="Close" onclick={closeViewModal}></lightning-button>
+</footer>
+
+</div>
+</section>
+<div class="slds-backdrop slds-backdrop_open"></div>
+</template-->
+
+
+<!-- VIEW DOCTOR MODAL -->
+<template if:true={showViewModal}>
+<section class="slds-modal slds-fade-in-open">
+<div class="slds-modal__container doctor-modal">
+
+    <!-- HEADER -->
+    <header class="doctor-header">
+
+        <div class="header-left">
+            <div class="avatar">👤</div>
+
+            <div>
+                <div class="doc-title">
+                    Dr. {selectedDoctorDetails.Name}
+                </div>
+                <div class="doc-sub">
+                    {selectedDoctorDetails.Department__c} Specialist
+                </div>
+            </div>
+        </div>
+
+        <!-- EXPERIENCE BADGE -->
+        <div class="exp-badge">
+            8+ Years Experience
+        </div>
+
+    </header>
+
+    <!-- BODY -->
+    <div class="doctor-body">
+
+        <div class="bio-title">Professional Bio</div>
+
+        <p class="bio-text">
+            {selectedDoctorDetails.Description}
+        </p>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="doctor-footer">
+
+        <lightning-button
+            label="Close"
+            variant="neutral"
+            onclick={closeViewModal}>
+        </lightning-button>
+
+        <lightning-button
+            label="Schedule Appointment"
+            variant="brand"
+            data-id={selectedDoctorDetails.Id}
+            onclick={selectDoctor}>
+        </lightning-button>
+
+    </footer>
+
+</div>
+</section>
+
+<div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+
+
+
+<!-- BOOK MODAL -->
+<!--template if:true={showBookModal}>
+<section class="slds-modal slds-fade-in-open">
+<div class="slds-modal__container">
+
+<header class="slds-modal__header">
+<h2 class="modal-title">Book Appointment</h2>
+</header>
+
+<div class="slds-modal__content slds-p-around_medium">
+
+<lightning-input type="date"
+label="Select Date"
+min={today}
+onchange={handleDate}></lightning-input>
+
+<template if:true={selectedDate}>
+<div class="slot-container">
+
+<template for:each={slots} for:item="slot">
+<lightning-button
+key={slot.Id}
+label={slot.label}
+variant={slot.variant}
+class="slot-btn"
+data-id={slot.Id}
+onclick={selectSlot}
+disabled={slot.disabled}>
+</lightning-button>
+</template>
+
+</div>
+</template>
+
+
+<template if:true={showForm}>
+<div class="form-section">
+<lightning-input label="First Name" onchange={handleF}></lightning-input>
+<lightning-input label="Last Name" onchange={handleL}></lightning-input>
+<lightning-input label="Email" onchange={handleE}></lightning-input>
+<lightning-input label="Phone" onchange={handleP}></lightning-input>
+</div>
+</template>
+
+</div>
+
+<footer class="slds-modal__footer">
+<lightning-button label="Cancel" onclick={closeBookModal} class="slds-m-right_small"></lightning-button>
+<lightning-button variant="brand" label="Save" onclick={confirmSave}></lightning-button>
+</footer>
+
+</div>
+</section>
+<div class="slds-backdrop slds-backdrop_open"></div>
+</template-->
+
+
+<!-- BOOK APPOINTMENT MODAL -->
+<template if:true={showBookModal}>
+<section class="slds-modal slds-fade-in-open">
+<div class="slds-modal__container book-modal">
+
+    <!-- HEADER -->
+    <header class="book-header">
+
+        <div class="header-left">
+            <div class="avatar">👤</div>
+
+            <div>
+                <div class="doc-title">
+                    Dr. {selectedDoctorDetails.Name}
+                </div>
+                <div class="doc-sub">
+                    {selectedDoctorDetails.Department__c} Specialist
+                </div>
+            </div>
+        </div>
+
+        <div class="exp-badge">
+            8+ Years Experience
+        </div>
+
+    </header>
+
+    <!-- BODY -->
+    <div class="book-body">
+
+        <!-- SCHEDULE -->
+        <div class="section-title">Schedule Your Visit</div>
+
+        <lightning-input
+            type="date"
+            label="Select Date"
+            min={today}
+            onchange={handleDate}>
+        </lightning-input>
+
+        <!-- SLOTS -->
+        <template if:true={slots}>
+            <div class="slots-label">Available Slots</div>
+
+            <div class="slot-container">
+                <template for:each={slots} for:item="slot">
+                    <lightning-button
+                        key={slot.Id}
+                        label={slot.label}
+                        variant={slot.variant}
+                        data-id={slot.Id}
+                        onclick={selectSlot}
+                        disabled={slot.disabled}>
+                    </lightning-button>
+                </template>
+            </div>
+        </template>
+
+        <!-- PATIENT DETAILS -->
+        <template if:true={showForm}>
+            <div class="section-title">Patient Details</div>
+
+            <div class="form-grid">
+                <lightning-input label="First Name"
+                    onchange={handleF}></lightning-input>
+
+                <lightning-input label="Last Name"
+                    onchange={handleL}></lightning-input>
+
+                <lightning-input label="Email"
+                    onchange={handleE}></lightning-input>
+
+                <lightning-input label="Phone"
+                    onchange={handleP}></lightning-input>
+            </div>
+        </template>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="book-footer">
+        <lightning-button
+            label="Close"
+            variant="neutral"
+            onclick={closeBookModal}>
+        </lightning-button>
+
+        <lightning-button
+            label="Confirm Appointment"
+            variant="brand"
+            onclick={confirmSave}>
+        </lightning-button>
+    </footer>
+
+</div>
+</section>
+
+<div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+
+
+<!-- SUCCESS MODAL -->
+<!--template if:true={showSuccessModal}>
+<section class="slds-modal slds-fade-in-open">
+<div class="slds-modal__container">
+
+<header class="slds-modal__header">
+<h2>Appointment Confirmed</h2>
+</header>
+
+<div class="slds-modal__content slds-p-around_medium">
+<p class="success-msg">
+Appointment Booked Successfully!
+</p>
+
+<p><b>Name:</b> {fName} {lName}</p>
+<p><b>Email:</b> {email}</p>
+<p><b>Phone:</b> {phone}</p>
+<p><b>Date:</b> {selectedDate}</p>
+<p><b>Time:</b> {selectedSlot.label}</p>
+</div>
+
+<footer class="slds-modal__footer">
+<lightning-button label="Close" variant="brand" onclick={closeSuccessModal}></lightning-button>
+</footer>
+
+</div>
+</section>
+<div class="slds-backdrop slds-backdrop_open"></div>
+</template-->
+
+
+
+<!-- SUCCESS MODAL -->
+<template if:true={showSuccessModal}>
+<section class="slds-modal slds-fade-in-open">
+<div class="slds-modal__container success-modal">
+
+<header class="slds-modal__header success-header">
+
+    <!-- GREEN CHECK ICON -->
+    <div class="check-circle">
+        ✓
+    </div>
+
+    <h2 class="confirm-title">Appointment Confirmed!</h2>
+
+</header>
+
+
+<div class="slds-modal__content slds-p-around_medium">
+<p class="success-msg">
+Appointment Booked Successfully!
+</p>
+
+
+<div class="slds-modal__content success-body">
+
+    <!-- LEFT INFO -->
+    <div class="info-left">
+        <p><b>Name:</b> {fName} {lName}</p>
+        <p><b>Email:</b> {email}</p>
+        <p><b>Phone:</b> {phone}</p>
+    </div>
+
+    <!-- RIGHT DATE CARD -->
+    <div class="time-card">
+        <p><b>Date:</b> {selectedDate}</p>
+        <p><b>Time:</b> {selectedSlot.label}</p>
+    </div>
+
+</div>
+</div>
+
+<footer class="slds-modal__footer success-footer">
+
+    <lightning-button 
+        label="Add to Calendar"
+        onclick={addToCalendar}
+        class="slds-m-right_small">
+    </lightning-button>
+
+    <lightning-button 
+        label="Close" 
+        variant="brand" 
+        onclick={closeSuccessModal}>
+    </lightning-button>
+
+</footer>
+
+</div>
+</section>
+<div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+
+
+</div>
+</template>
